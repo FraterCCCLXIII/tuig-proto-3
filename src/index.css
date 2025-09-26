@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0f172a;
+  --color-foreground: #f8fafc;
+  --color-card: #1e293b;
+  --color-card-foreground: #f8fafc;
+  --color-popover: #1e293b;
+  --color-popover-foreground: #f8fafc;
+  --color-primary: #3b82f6;
+  --color-primary-foreground: #f8fafc;
+  --color-secondary: #334155;
+  --color-secondary-foreground: #f8fafc;
+  --color-muted: #334155;
+  --color-muted-foreground: #94a3b8;
+  --color-accent: #334155;
+  --color-accent-foreground: #f8fafc;
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #f8fafc;
+  --color-border: #334155;
+  --color-input: #334155;
+  --color-ring: #3b82f6;
+  --radius: 0.5rem;
+}
+
+body {
+  font-family: 'Consolas', 'Courier New', monospace;
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  overflow: hidden;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+}
+
+/* Monospaced font for the ASCII output elements */
+.ascii-box {
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 14px; /* Explicit font size for consistent character rendering */
+  white-space: pre; /* Important for preserving line breaks and spacing */
+  user-select: none; /* Prevent text selection during drag */
+  touch-action: none; /* Prevent touch scrolling during drag */
+  position: absolute; /* Positioned relative to #output-container */
+  line-height: 1; /* Essential for accurate ASCII art vertical spacing */
+  cursor: grab; /* Default cursor for moving */
+  color: #ffffff; 
+  transition: outline 0.2s ease; /* Add transition for smooth change */
+  /* Default main box styling */
+  z-index: 10;
+}
+
+/* Shadow element base styling */
+.shadow-element {
+  /* Shadow should not be interactive or selectable */
+  pointer-events: none;
+  cursor: default;
+  z-index: 5; /* Always behind the main box (z-index 10) */
+}
+
+/* Selection indicator */
+.ascii-box.selected {
+  outline: 2px dashed #f59e0b; /* Tailwind amber-500 */
+  outline-offset: 4px;
+}
+
+/* Terminal cursor for text editing */
+.ascii-box.editing::after {
+  content: '█';
+  color: #ffffff;
+  animation: blink 1s infinite;
+  position: absolute;
+  pointer-events: none;
+  top: var(--cursor-y, 50%);
+  left: var(--cursor-x, 50%);
+  font-family: 'Consolas', 'Courier New', monospace;
+  line-height: 1;
+  font-size: inherit;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* Styling for controls */
+.control-group label {
+  font-weight: 600;
+  color: #ffffff; /* White text for control labels */
+}
+
+/* Output container (Canvas) to take available space and handle scrolling */
+#output-container {
+  width: 100%;
+  height: 100%;
+  position: relative; /* Set position context for absolute box elements */
+  overflow: hidden; /* Ensure the box stays within the canvas visually */
+}
+
+/* Mobile specific layout: Controls stack on top, output takes remainder */
+@media (max-width: 1023px) {
+  body {
+    flex-direction: column;
+    height: auto;
+    overflow-y: auto;
+  }
+  #controls {
+    width: 100%; /* Full width for mobile controls */
+    position: relative; /* Remove fixed/sticky positioning */
+    flex-shrink: 0;
+  }
+  #output-wrapper {
+    height: 70vh; /* Give main content area a fixed height */
+  }
+}
+
+/* Styling for the Textarea to match the grayscale theme */
+#content-text {
+  resize: vertical;
+  min-height: 100px;
+  font-family: 'Consolas', 'Courier New', monospace; /* Monospace for text content too */
+}
